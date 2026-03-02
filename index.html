@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shankar | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0f172a;
+            color: #e2e8f0;
+        }
+        .profile-pic-container {
+            border-radius: 50%;
+            padding: 5px;
+            background: linear-gradient(45deg, #38bdf8, #818cf8);
+            animation: rotate-gradient 5s linear infinite;
+        }
+        .profile-pic {
+            transition: all 0.3s ease;
+        }
+        .profile-pic-container:hover .profile-pic {
+            transform: scale(1.05);
+        }
+        .card-hover {
+            transition: all 0.3s ease-in-out;
+        }
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            border-color: #38bdf8;
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #38bdf8;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        .gradient-text {
+            background: linear-gradient(45deg, #38bdf8, #a78bfa, #f472b6);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradient-animation 4s ease infinite;
+        }
+        @keyframes gradient-animation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes rotate-gradient {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .modal {
+            transition: opacity 0.25s ease;
+        }
+        .modal-content {
+            transition: transform 0.25s ease;
+        }
+        .contact-glow {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+        }
+        .contact-glow::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 1rem;
+            background: conic-gradient(from 0deg, #38bdf8, #a78bfa, #22d3ee, #38bdf8);
+            animation: spin-glow 6s linear infinite;
+            z-index: -2;
+            opacity: 0.6;
+        }
+        .contact-glow::after {
+            content: '';
+            position: absolute;
+            inset: 1px;
+            border-radius: 0.95rem;
+            background: rgba(15, 23, 42, 0.92);
+            z-index: -1;
+        }
+        .contact-blob {
+            filter: blur(40px);
+            animation: float-blob 8s ease-in-out infinite;
+        }
+        .contact-input {
+            transition: all 0.3s ease;
+        }
+        .contact-input:focus {
+            transform: translateY(-2px);
+            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.5), 0 12px 30px rgba(56, 189, 248, 0.15);
+        }
+        .send-btn {
+            position: relative;
+            overflow: hidden;
+        }
+        .send-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 120%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+            animation: btn-sheen 2.4s linear infinite;
+        }
+        @keyframes spin-glow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes float-blob {
+            0%, 100% { transform: translateY(0px) translateX(0px) scale(1); }
+            50% { transform: translateY(-20px) translateX(12px) scale(1.08); }
+        }
+        @keyframes btn-sheen {
+            0% { left: -120%; }
+            100% { left: 120%; }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <div class="fixed inset-0 -z-10 overflow-hidden">
+        <div class="absolute inset-0 bg-slate-900"></div>
+        <div class="absolute bottom-0 left-[-20%] right-[-20%] top-[-10%] h-[500px] w-[500px] rounded-full bg-[radial-gradient(circle_farthest-side,rgba(56,189,248,0.08),rgba(255,255,255,0))]"></div>
+        <div class="absolute bottom-[-20%] right-[20%] top-[-10%] h-[500px] w-[500px] rounded-full bg-[radial-gradient(circle_farthest-side,rgba(167,139,250,0.08),rgba(255,255,255,0))]"></div>
+    </div>
+
+    <nav class="fixed w-full bg-slate-900/80 backdrop-blur-md z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="text-xl font-bold gradient-text">Shankar</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-center space-x-8">
+                        <a href="#home" class="nav-link text-gray-300 hover:text-white px-3 py-2 text-sm font-medium">Home</a>
+                        <a href="#about" class="nav-link text-gray-300 hover:text-white px-3 py-2 text-sm font-medium">About</a>
+                        <a href="#skills" class="nav-link text-gray-300 hover:text-white px-3 py-2 text-sm font-medium">Skills</a>
+                        <a href="#projects" class="nav-link text-gray-300 hover:text-white px-3 py-2 text-sm font-medium">Projects</a>
+                        <a href="#achievements" class="nav-link text-gray-300 hover:text-white px-3 py-2 text-sm font-medium">Achievements</a>
+                        <a href="#resume" class="nav-link text-gray-300 hover:text-white px-3 py-2 text-sm font-medium">Resume</a>
+                        <a href="#contact" class="nav-link text-gray-300 hover:text-white px-3 py-2 text-sm font-medium">Contact</a>
+                    </div>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-white focus:outline-none">
+                        <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="md:hidden hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#home" class="block nav-link text-gray-300 hover:text-white px-3 py-2">Home</a>
+                <a href="#about" class="block nav-link text-gray-300 hover:text-white px-3 py-2">About</a>
+                <a href="#skills" class="block nav-link text-gray-300 hover:text-white px-3 py-2">Skills</a>
+                <a href="#projects" class="block nav-link text-gray-300 hover:text-white px-3 py-2">Projects</a>
+                <a href="#achievements" class="block nav-link text-gray-300 hover:text-white px-3 py-2">Achievements</a>
+                <a href="#resume" class="block nav-link text-gray-300 hover:text-white px-3 py-2">Resume</a>
+                <a href="#contact" class="block nav-link text-gray-300 hover:text-white px-3 py-2">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 min-h-screen flex items-center max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div class="animate__animated animate__fadeInLeft">
+                <h1 class="text-4xl md:text-6xl font-bold mb-4">Hi, I'm <span class="gradient-text">Shankar</span></h1>
+                <h2 class="text-2xl md:text-3xl text-sky-300 mb-6 font-medium">Frontend Developer</h2>
+                <p class="text-lg text-gray-300 mb-8 leading-relaxed">Skilled Frontend Developer with 1 year of experience designing and developing responsive web applications. Proficient in Python, Java, and JavaScript, with strong problem-solving and collaboration skills.</p>
+                <div class="flex space-x-4">
+                    <a href="#projects" class="px-6 py-3 border-2 border-sky-600 text-sky-300 hover:bg-sky-600 hover:text-white rounded-lg font-semibold transition-all transform hover:scale-105">View Projects</a>
+                </div>
+            </div>
+            <div class="flex justify-center animate__animated animate__fadeInRight">
+                <div class="profile-pic-container w-64 h-64 md:w-80 md:h-80 shadow-2xl shadow-indigo-900/50">
+                    <img src="img.png" alt="Shankar" class="profile-pic w-full h-full object-cover rounded-full" onerror="this.onerror=null;this.src='https://placehold.co/320x320/1e293b/e2e8f0?text=SY';">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-slate-800/30 rounded-3xl my-12 backdrop-blur-sm border border-slate-700/50">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 gradient-text">About Me</h2>
+            <div class="w-24 h-1 bg-sky-500 mx-auto rounded-full"></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+             <div class="order-1 md:order-2 bg-slate-900/50 p-8 rounded-2xl border border-slate-700 card-hover">
+                <h3 class="text-2xl font-semibold mb-6 text-center text-sky-300">Quick Facts</h3>
+                <ul class="space-y-4">
+                    <li class="flex items-start">
+                        <span class="text-sky-400 mr-3 mt-1">•</span>
+                        <p class="text-gray-300">1+ year of practical frontend development experience.</p>
+                    </li>
+                    <li class="flex items-start">
+                       <span class="text-sky-400 mr-3 mt-1">•</span>
+                        <p class="text-gray-300">Built and maintained responsive websites using HTML, CSS, and JavaScript.</p>
+                    </li>
+                    <li class="flex items-start">
+                       <span class="text-sky-400 mr-3 mt-1">•</span>
+                        <p class="text-gray-300">Comfortable with React, Node.js, MySQL, and MongoDB.</p>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-sky-400 mr-3 mt-1">•</span>
+                        <p class="text-gray-300">Focused on clean UI, performance optimization, and usability.</p>
+                    </li>
+                </ul>
+            </div>
+            <div class="order-2 md:order-1">
+                <h3 class="text-2xl font-semibold mb-4 text-sky-300">Education</h3>
+                <div class="bg-slate-800/50 p-6 rounded-xl border-l-4 border-sky-500 mb-6 card-hover">
+                    <h4 class="text-xl font-medium mb-1">CMR Institute of Technology, Hyderabad</h4>
+                    <p class="text-gray-300 mb-1">Bachelor of Science in Computer Science</p>
+                    <p class="text-gray-400 text-sm">2025 - Present (Expected 2029)</p>
+                    <p class="text-sky-300 mt-2 font-semibold">Academic focus: Web development, programming, and databases</p>
+                </div>
+                
+                <h3 class="text-2xl font-semibold mb-4 text-sky-300 mt-8">Career Focus</h3>
+                <div class="bg-slate-800/50 p-6 rounded-xl border-l-4 border-sky-500 card-hover">
+                    <h4 class="text-xl font-medium mb-1">Frontend Development and Problem Solving</h4>
+                    <p class="text-gray-300">Building scalable UI components, debugging efficiently, and delivering user-friendly web experiences in fast-paced environments.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 gradient-text">Technical Skills</h2>
+            <div class="w-24 h-1 bg-sky-500 mx-auto rounded-full"></div>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div class="card-hover bg-slate-800 p-6 rounded-xl border border-slate-700 text-center">
+                <div class="text-sky-400 mx-auto mb-4 h-12 w-12 flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Languages</h3>
+                <p class="text-gray-400 text-sm">Python, Java, JavaScript, SQL, C</p>
+            </div>
+            <div class="card-hover bg-slate-800 p-6 rounded-xl border border-slate-700 text-center">
+                <div class="text-sky-400 mx-auto mb-4 h-12 w-12 flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Web Development</h3>
+                <p class="text-gray-400 text-sm">HTML, CSS, React, Node.js</p>
+            </div>
+            <div class="card-hover bg-slate-800 p-6 rounded-xl border border-slate-700 text-center">
+                <div class="text-sky-400 mx-auto mb-4 h-12 w-12 flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Databases</h3>
+                <p class="text-gray-400 text-sm">MySQL, MongoDB</p>
+            </div>
+            <div class="card-hover bg-slate-800 p-6 rounded-xl border border-slate-700 text-center">
+                <div class="text-sky-400 mx-auto mb-4 h-12 w-12 flex items-center justify-center">
+                   <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </div>
+                <h3 class="text-xl font-semibold mb-2">Tools</h3>
+                <p class="text-gray-400 text-sm">Git, GitHub, VS Code, MS Excel</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto bg-slate-800/30 rounded-3xl my-12 backdrop-blur-sm border border-slate-700/50">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 gradient-text">Featured Projects</h2>
+            <div class="w-24 h-1 bg-sky-500 mx-auto rounded-full"></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="card-hover bg-slate-800 p-6 rounded-xl border border-slate-700 flex flex-col">
+                <h3 class="text-xl font-semibold text-sky-300 mb-2">YodhaEmpire (Books Project)</h3>
+                <p class="text-gray-400 mb-4 text-sm">HTML, CSS, JavaScript, GitHub Pages</p>
+                <p class="text-gray-300 mb-6 flex-grow">Designed and developed a responsive website providing free study notes for students. Organized notes by subjects/topics and improved UX with clean UI and regular updates.</p>
+                <div class="mt-auto flex space-x-4">
+                    <a href="https://github.com/Shankar-127/YodhaEmpire" target="_blank" class="flex items-center px-4 py-2 bg-slate-700 hover:bg-sky-600 rounded-lg text-sm font-medium transition-all">View Code</a>
+                    <a href="https://shankar-127.github.io/YodhaEmpire/" target="_blank" class="flex items-center px-4 py-2 bg-slate-700 hover:bg-sky-600 rounded-lg text-sm font-medium transition-all">Project Link</a>
+                </div>
+            </div>
+            
+            <div class="card-hover bg-slate-800 p-6 rounded-xl border border-slate-700 flex flex-col">
+                <h3 class="text-xl font-semibold text-sky-300 mb-2">Floppy Bird Game</h3>
+                <p class="text-gray-400 mb-4 text-sm">Python, Game Logic</p>
+                <p class="text-gray-300 mb-6 flex-grow">Built a classic Floppy Bird game in Python with collision detection, gravity, jumping physics, obstacle generation, and a scoring system.</p>
+                <div class="mt-auto flex space-x-4">
+                    <a href="https://github.com/Shankar-127/GameOne" target="_blank" class="flex items-center px-4 py-2 bg-slate-700 hover:bg-sky-600 rounded-lg text-sm font-medium transition-all">View Code</a>
+                    <a href="https://shankar-127.github.io/GameOne/" target="_blank" class="flex items-center px-4 py-2 bg-slate-700 hover:bg-sky-600 rounded-lg text-sm font-medium transition-all">Project Link</a>
+                </div>
+            </div>
+
+            <div class="card-hover bg-slate-800 p-6 rounded-xl border border-slate-700 flex flex-col">
+                <h3 class="text-xl font-semibold text-sky-300 mb-2">Portfolio Website</h3>
+                <p class="text-gray-400 mb-4 text-sm">HTML, CSS, JavaScript</p>
+                <p class="text-gray-300 mb-6 flex-grow">Created a personal portfolio to showcase projects, skills, certifications, and contact details with a responsive layout and smooth section navigation.</p>
+                <div class="mt-auto flex space-x-4">
+                    <a href="https://shankar-127.github.io/Myportfolio/" target="_blank" class="flex items-center px-4 py-2 bg-slate-700 hover:bg-sky-600 rounded-lg text-sm font-medium transition-all">Project Link</a>
+                </div>
+            </div>
+            
+            <div class="card-hover bg-slate-800 p-6 rounded-xl border border-slate-700 flex flex-col">
+                <h3 class="text-xl font-semibold text-sky-300 mb-2">Frontend Practice Components</h3>
+                <p class="text-gray-400 mb-4 text-sm">React, JavaScript, UI Development</p>
+                <p class="text-gray-300 mb-6 flex-grow">Built reusable UI components and mini frontend modules to improve layout consistency, responsiveness, and development speed.</p>
+                 <div class="mt-auto flex space-x-4">
+                    <button onclick="openModal('weatherModal')" class="flex items-center px-4 py-2 bg-slate-700 hover:bg-sky-600 rounded-lg text-sm font-medium transition-all">View Details</button>
+                    <a href="https://github.com/Shankar-127" target="_blank" class="flex items-center px-4 py-2 bg-slate-700 hover:bg-sky-600 rounded-lg text-sm font-medium transition-all">Project Link</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="achievements" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 gradient-text">Achievements</h2>
+            <div class="w-24 h-1 bg-sky-500 mx-auto rounded-full"></div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="card-hover bg-slate-800/50 p-8 rounded-2xl border border-slate-700">
+                <h3 class="text-xl font-semibold mb-4 text-sky-300">Certifications</h3>
+                <ul class="space-y-3 text-gray-300">
+                    <li class="flex"><span class="mr-2 text-sky-400">✓</span>AWS Certified Developer - Associate</li>
+                    <li class="flex"><span class="mr-2 text-sky-400">✓</span>Oracle Certified Java Programmer</li>
+                    <li class="flex"><span class="mr-2 text-sky-400">✓</span>AI Agents for Beginners (Issued: Feb 2026)</li>
+                </ul>
+            </div>
+            <div class="card-hover bg-slate-800/50 p-8 rounded-2xl border border-slate-700">
+                <h3 class="text-xl font-semibold mb-4 text-sky-300">Additional Certifications</h3>
+                <ul class="space-y-3 text-gray-300">
+                    <li class="flex"><span class="mr-2 text-sky-400">✓</span>Vibe Coding Course (Issued: Feb 2026)</li>
+                    <li class="flex"><span class="mr-2 text-sky-400">✓</span>Professional Networking for Career Growth - HP LIFE (Issued: Feb 2026)</li>
+                    <li class="flex"><span class="mr-2 text-sky-400">✓</span>Strong foundation in unit/integration testing and debugging workflows.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="resume" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 gradient-text">My Resume</h2>
+            <p class="text-gray-400 max-w-xl mx-auto mb-8">Feel free to download my resume for a more detailed overview of my experience and qualifications.</p>
+            <a href="resume.jpg" download="Shankar_Resume.jpg" class="inline-block px-8 py-4 bg-sky-600 hover:bg-sky-700 rounded-lg font-semibold transition-all transform hover:scale-105 shadow-lg shadow-sky-900/50">
+                Download Resume
+            </a>
+        </div>
+    </section>
+
+    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="contact-glow rounded-2xl p-8 sm:p-10 border border-slate-700/60">
+            <div class="relative">
+                <div class="contact-blob absolute -top-10 -left-8 h-40 w-40 rounded-full bg-sky-500/20"></div>
+                <div class="contact-blob absolute -bottom-10 -right-8 h-44 w-44 rounded-full bg-fuchsia-500/20" style="animation-delay: 1.5s;"></div>
+                <div class="relative z-10">
+                    <div class="text-center mb-12">
+                        <h2 class="text-3xl md:text-4xl font-bold mb-3 gradient-text">Contact Me</h2>
+                        <p class="text-gray-300 max-w-2xl mx-auto">Have an idea or project? Send a message and I will get back to you.</p>
+                    </div>
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div class="space-y-5">
+                            <a href="mailto:shankaryeshala127@gmail.com" class="card-hover block bg-slate-800/70 border border-slate-700 rounded-xl p-5">
+                                <p class="text-sky-300 text-sm mb-1">Email</p>
+                                <p class="text-gray-200 break-all">shankaryeshala127@gmail.com</p>
+                            </a>
+                            <a href="https://github.com/Shankar-127" target="_blank" class="card-hover block bg-slate-800/70 border border-slate-700 rounded-xl p-5">
+                                <p class="text-sky-300 text-sm mb-1">GitHub</p>
+                                <p class="text-gray-200">github.com/Shankar-127</p>
+                            </a>
+                            <a href="https://www.linkedin.com/in/shankar-bod1207/" target="_blank" class="card-hover block bg-slate-800/70 border border-slate-700 rounded-xl p-5">
+                                <p class="text-sky-300 text-sm mb-1">LinkedIn</p>
+                                <p class="text-gray-200">linkedin.com/in/shankar-bod1207</p>
+                            </a>
+                        </div>
+                        <form id="contact-form" class="bg-slate-900/60 border border-slate-700 rounded-xl p-6 space-y-4">
+                            <div>
+                                <label for="contact-name" class="block text-sm text-gray-300 mb-1">Name</label>
+                                <input id="contact-name" name="name" type="text" required class="contact-input w-full px-4 py-3 rounded-lg bg-slate-800 border border-slate-600 outline-none" placeholder="Your name">
+                            </div>
+                            <div>
+                                <label for="contact-email" class="block text-sm text-gray-300 mb-1">Email</label>
+                                <input id="contact-email" name="email" type="email" required class="contact-input w-full px-4 py-3 rounded-lg bg-slate-800 border border-slate-600 outline-none" placeholder="Your email">
+                            </div>
+                            <div>
+                                <label for="contact-message" class="block text-sm text-gray-300 mb-1">Message</label>
+                                <textarea id="contact-message" name="message" rows="5" required class="contact-input w-full px-4 py-3 rounded-lg bg-slate-800 border border-slate-600 outline-none" placeholder="Write your message"></textarea>
+                            </div>
+                            <button type="submit" class="send-btn w-full px-6 py-3 bg-sky-600 hover:bg-sky-700 rounded-lg font-semibold transition-all transform hover:scale-[1.02]">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-700">
+        <div class="flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+            <p class="text-gray-400 mb-4 md:mb-0">© 2026 Shankar. All rights reserved.</p>
+            <div class="flex space-x-6">
+                <a href="https://github.com/Shankar-127" target="_blank" class="text-gray-400 hover:text-sky-400 transition-colors"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path></svg></a>
+                <a href="https://www.linkedin.com/in/shankar-bod1207/" target="_blank" class="text-gray-400 hover:text-sky-400 transition-colors"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path></svg></a>
+            </div>
+        </div>
+    </footer>
+    
+    <div id="crimeModal" class="modal fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden z-50 opacity-0">
+        <div class="modal-content bg-slate-800 text-white rounded-lg shadow-xl w-full max-w-4xl max-h-[90vh] flex flex-col transform scale-95">
+            <div class="flex justify-between items-center p-4 border-b border-slate-700">
+                <h3 class="text-xl font-semibold text-sky-300">Student Notes Website - Code</h3>
+                <button onclick="closeModal('crimeModal')" class="text-gray-400 hover:text-white text-3xl font-bold">&times;</button>
+            </div>
+            <div class="p-6 overflow-y-auto">
+                <pre><code class="language-python">
+# Student Notes Website using Python and Folium
+# This script reads crime data from a CSV file, processes it, and generates an interactive map.
+
+import pandas as pd
+import folium
+from folium.plugins import HeatMap, MarkerCluster
+
+# 1. Load the dataset (replace 'crime_data.csv' with your file)
+# The CSV should have 'Latitude' and 'Longitude' columns.
+try:
+    df = pd.read_csv('crime_data.csv')
+    df.dropna(subset=['Latitude', 'Longitude'], inplace=True)
+except FileNotFoundError:
+    print("Error: Creating dummy data for demonstration.")
+    data = {'Latitude': [28.61, 28.53, 28.65, 28.70], 'Longitude': [77.20, 77.22, 77.24, 77.10], 'CrimeType': ['Theft', 'Assault', 'Burglary', 'Robbery']}
+    df = pd.DataFrame(data)
+
+# 3. Initialize the map
+map_center = [df['Latitude'].mean(), df['Longitude'].mean()]
+crime_map = folium.Map(location=map_center, zoom_start=11, tiles="CartoDB dark_matter")
+
+# 4. Create Feature Groups and Layers
+heatmap_layer = folium.FeatureGroup(name='Crime Heatmap')
+HeatMap([[row['Latitude'], row['Longitude']] for index, row in df.iterrows()], radius=15).add_to(heatmap_layer)
+
+marker_cluster_layer = folium.FeatureGroup(name='Individual Incidents')
+marker_cluster = MarkerCluster().add_to(marker_cluster_layer)
+for idx, row in df.iterrows():
+    popup_text = f"<b>Crime:</b> {row.get('CrimeType', 'N/A')}"
+    folium.Marker(location=[row['Latitude'], row['Longitude']], popup=popup_text).add_to(marker_cluster)
+
+# 5. Add layers to map
+heatmap_layer.add_to(crime_map)
+marker_cluster_layer.add_to(crime_map)
+folium.LayerControl().add_to(crime_map)
+
+# 6. Save the map
+crime_map.save('crime_map.html')
+                </code></pre>
+            </div>
+        </div>
+    </div>
+    
+    <div id="postureModal" class="modal fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden z-50 opacity-0">
+        <div class="modal-content bg-slate-800 text-white rounded-lg shadow-xl w-full max-w-4xl max-h-[90vh] flex flex-col transform scale-95">
+            <div class="flex justify-between items-center p-4 border-b border-slate-700">
+                <h3 class="text-xl font-semibold text-sky-300">Floppy Bird Game - Code</h3>
+                <button onclick="closeModal('postureModal')" class="text-gray-400 hover:text-white text-3xl font-bold">&times;</button>
+            </div>
+            <div class="p-6 overflow-y-auto">
+                <p class="mb-4">This project uses <strong>p5.js</strong> for drawing and webcam access, and <strong>ml5.js</strong> for the pre-trained PoseNet model. The following is a simplified example of the core logic in a `sketch.js` file.</p>
+                <pre><code class="language-javascript">
+// Floppy Bird Game using p5.js and ml5.js
+let video;
+let poseNet;
+let poses = [];
+let status = 'Good';
+
+function setup() {
+  createCanvas(640, 480);
+  video = createCapture(VIDEO);
+  video.size(width, height);
+  poseNet = ml5.poseNet(video, () => console.log('Model Loaded!'));
+  poseNet.on('pose', (results) => {
+    poses = results;
+    checkPosture();
+  });
+  video.hide();
+}
+
+function draw() {
+  image(video, 0, 0, width, height);
+  drawKeypoints();
+  fill(status === 'Good' ? '#22c55e' : '#ef4444');
+  textSize(32);
+  textAlign(CENTER, CENTER);
+  text(`${status} Posture`, width / 2, 50);
+}
+
+function drawKeypoints() {
+  for (let pose of poses) {
+    for (let keypoint of pose.pose.keypoints) {
+      if (keypoint.score > 0.2) {
+        fill(56, 189, 248);
+        noStroke();
+        ellipse(keypoint.position.x, keypoint.position.y, 10, 10);
+      }
+    }
+  }
+}
+
+function checkPosture() {
+    if (poses.length > 0) {
+        const { nose, leftShoulder, rightShoulder } = poses[0].pose.keypoints.reduce((acc, kp) => ({...acc, [kp.part]: kp }), {});
+        if (nose.score > 0.5 && leftShoulder.score > 0.5 && rightShoulder.score > 0.5) {
+            const shoulderY = (leftShoulder.position.y + rightShoulder.position.y) / 2;
+            status = (nose.position.y > shoulderY + 20) ? 'Bad' : 'Good';
+        }
+    }
+}
+                </code></pre>
+            </div>
+        </div>
+    </div>
+    
+    <div id="cloneModal" class="modal fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden z-50 opacity-0">
+        <div class="modal-content bg-slate-800 text-white rounded-lg shadow-xl w-full max-w-4xl max-h-[90vh] flex flex-col transform scale-95">
+            <div class="flex justify-between items-center p-4 border-b border-slate-700">
+                <h3 class="text-xl font-semibold text-sky-300">Portfolio Website - Code</h3>
+                <button onclick="closeModal('cloneModal')" class="text-gray-400 hover:text-white text-3xl font-bold">&times;</button>
+            </div>
+            <div class="p-6 overflow-y-auto">
+                <p class="mb-4">This project uses <strong>ReactJS</strong> for the frontend and interacts with the <strong>Gemini API</strong> for chat functionality. Below is a simplified example of the main chat component.</p>
+                <p class="text-lg font-semibold mt-6 mb-2 text-sky-400">ReactJS Component (`Chat.jsx`)</p>
+                <pre><code class="language-javascript">
+import React, { useState } from 'react';
+import { runChat } from './api/gemini'; // Assumed API call function
+
+function Chat() {
+  const [prompt, setPrompt] = useState('');
+  const [messages, setMessages] = useState([]);
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!prompt) return;
+
+    const userMessage = { from: 'user', text: prompt };
+    setMessages(prev => [...prev, userMessage]);
+    setLoading(true);
+    
+    try {
+        const aiResponse = await runChat(prompt);
+        const aiMessage = { from: 'ai', text: aiResponse };
+        setMessages(prev => [...prev, userMessage, aiMessage]);
+    } catch (error) {
+        console.error("API Error:", error);
+        const errorMessage = { from: 'ai', text: 'Sorry, something went wrong.' };
+        setMessages(prev => [...prev, userMessage, errorMessage]);
+    } finally {
+        setLoading(false);
+        setPrompt('');
+    }
+  };
+
+  return (
+    &lt;div className="chat-container"&gt;
+      &lt;div className="message-list"&gt;
+        {messages.map((msg, index) => (
+          &lt;div key={index} className={`message ${msg.from}`}&gt;
+            &lt;p&gt;{msg.text}&lt;/p&gt;
+          &lt;/div&gt;
+        ))}
+        {loading && &lt;div className="message ai"&gt;Thinking...&lt;/div&gt;}
+      &lt;/div&gt;
+      &lt;form onSubmit={handleSubmit} className="input-form"&gt;
+        &lt;input type="text" value={prompt} onChange={(e) => setPrompt(e.target.value)} placeholder="Enter a prompt here" /&gt;
+        &lt;button type="submit" disabled={loading}&gt;Send&lt;/button&gt;
+      &lt;/form&gt;
+    &lt;/div&gt;
+  );
+}
+export default Chat;
+                </code></pre>
+            </div>
+        </div>
+    </div>
+    
+    <div id="weatherModal" class="modal fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden z-50 opacity-0">
+        <div class="modal-content bg-slate-800 text-white rounded-lg shadow-xl w-full max-w-4xl max-h-[90vh] flex flex-col transform scale-95">
+            <div class="flex justify-between items-center p-4 border-b border-slate-700">
+                <h3 class="text-xl font-semibold text-sky-300">Frontend Practice Components - Details</h3>
+                <button onclick="closeModal('weatherModal')" class="text-gray-400 hover:text-white text-3xl font-bold">&times;</button>
+            </div>
+            <div class="p-6 overflow-y-auto">
+                <p class="mb-4">This project was developed using <strong>Power BI</strong> to connect to a live weather REST API, transforming the JSON response into an interactive dashboard.</p>
+                <h4 class="text-lg font-semibold mb-2 text-sky-400">Process in Power Query:</h4>
+                <ul class="list-disc list-inside space-y-2 mb-4">
+                    <li><strong>API Connection:</strong> Used the `Web.Contents` function in Power Query to connect to the weather API endpoint, passing a city name as a parameter.</li>
+                    <li><strong>JSON Parsing:</strong> The JSON response from the API was parsed within Power Query to extract relevant data points like temperature, humidity, wind speed, and forecast details.</li>
+                    <li><strong>Data Transformation:</strong> Cleaned and transformed the data by expanding records, converting data types (e.g., Unix timestamps to DateTime), and unpivoting columns to create a tidy dataset suitable for analysis.</li>
+                </ul>
+                <h4 class="text-lg font-semibold mb-2 text-sky-400">Process in Power BI (DAX & Visualization):</h4>
+                <ul class="list-disc list-inside space-y-2">
+                    <li><strong>Data Modeling:</strong> Established a simple data model to handle current weather and forecast data.</li>
+                    <li><strong>DAX Measures:</strong> Wrote DAX (Data Analysis Expressions) formulas to create key metrics. Example: <code class="bg-slate-700 p-1 rounded">Avg Temperature = AVERAGE('Weather'[Temperature])</code>.</li>
+                    <li><strong>Visualization:</strong> Built the dashboard using various visuals:
+                        <ul class="list-disc list-inside ml-6 mt-1">
+                            <li><strong>Cards</strong> to display current temperature and humidity.</li>
+                            <li><strong>Line charts</strong> to show temperature trends over a 5-day forecast.</li>
+                            <li><strong>Gauges</strong> to visualize wind speed.</li>
+                            <li><strong>Slicers</strong> to allow users to dynamically select a city to view weather for.</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // Initialize ScrollReveal
+        const sr = ScrollReveal({
+            distance: '50px',
+            duration: 1500,
+            easing: 'ease-in-out',
+        });
+        sr.reveal('#home > div > div', { origin: 'bottom', interval: 200 });
+        sr.reveal('section > div:first-child', { origin: 'top' });
+        sr.reveal('.card-hover', { origin: 'bottom', interval: 100 });
+        sr.reveal('#about .grid > div', { origin: 'left', interval: 200 });
+        sr.reveal('#projects .grid > div', { origin: 'bottom', interval: 150 });
+        sr.reveal('#achievements .grid > div', { origin: 'bottom', interval: 150 });
+        sr.reveal('#resume', { origin: 'bottom' });
+        sr.reveal('#contact .grid > *', { origin: 'bottom', interval: 180 });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetElement = document.querySelector(this.getAttribute('href'));
+                if (targetElement) {
+                    targetElement.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+        
+        // Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.querySelectorAll('#mobile-menu a');
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                }
+            });
+        });
+
+        // Contact form action: just go to top on submit
+        const contactForm = document.getElementById('contact-form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                contactForm.reset();
+            });
+        }
+
+        // Modal Logic
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            setTimeout(() => {
+                modal.classList.add('opacity-100');
+                modal.querySelector('.modal-content').classList.remove('scale-95');
+            }, 10);
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (!modal) return;
+            modal.classList.remove('opacity-100');
+            modal.querySelector('.modal-content').classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }, 250);
+        }
+        
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal:not(.hidden)').forEach(modal => closeModal(modal.id));
+            }
+        });
+    </script>
+</body>
+</html>
+
+
